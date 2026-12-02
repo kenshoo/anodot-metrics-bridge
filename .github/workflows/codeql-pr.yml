@@ -1,10 +1,30 @@
-name: 'CodeQL review'
+name: CodeQL Security Analysis
+
 on:
+  push:
+    branches: [ "master" ]
   pull_request:
-    branches: ['master']
+    branches: [ "master" ]
   workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: read
 
 jobs:
   analyze:
-    uses: kenshoo/actions/.github/workflows/callable_codeql.yml@master
-    secrets: inherit
+    name: Analyze Python Code
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: python
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
