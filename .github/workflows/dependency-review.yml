@@ -1,10 +1,25 @@
-name: 'Dependency Review'
+
+name: Dependency Review
+
 on:
   pull_request:
-    branches: ['master']
+    branches: ["master"]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  review:
-    uses: kenshoo/actions/.github/workflows/callable_dependency_review_pr.yml@master
-    secrets: inherit
+  dependency-review:
+    name: Dependency Review
+    runs-on: ubuntu-22.04
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Dependency Review
+        uses: actions/dependency-review-action@v4
